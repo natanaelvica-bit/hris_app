@@ -1,0 +1,136 @@
+🏢 HRIS Flask Application  
+**Human Resource Information System (HRIS)** berbasis **Flask & MySQL**  
+dengan fitur **Absensi, Payroll, dan Slip Gaji Otomatis**.
+
+---
+
+## 📌 Deskripsi Singkat
+Aplikasi HRIS ini dirancang untuk membantu perusahaan skala kecil–menengah dalam mengelola:
+- Absensi karyawan
+- Deteksi keterlambatan
+- Perhitungan potongan gaji otomatis
+- Slip gaji bulanan (PDF)
+- Dashboard admin & karyawan
+
+Project ini dibuat sebagai **portfolio backend/web developer** menggunakan **Flask (Python)** dan **MySQL** dengan implementasi **business logic nyata**, bukan sekadar CRUD.
+
+---
+
+## 🚀 Fitur Utama
+
+👤 Role Karyawan
+- Login karyawan
+- Absen masuk & pulang
+- Deteksi terlambat otomatis
+- Riwayat absensi
+- Slip gaji bulanan
+- Download slip gaji (PDF)
+
+🧑‍💼 Role Admin
+- Login admin
+- Dashboard admin
+- Payroll seluruh karyawan
+- Perhitungan total gaji otomatis
+- Tampilan data gaji terstruktur
+
+---
+
+🧮 Business Logic
+- Jam masuk > **08:00** → dianggap **terlambat**
+- Setiap keterlambatan → **potongan gaji otomatis**
+- Total gaji =  
+gaji_pokok + tunjangan - (jumlah_terlambat × potongan)
+
+yaml
+Copy code
+- Slip gaji dapat diunduh dalam format **PDF**
+
+---
+
+🛠️ Teknologi yang Digunakan
+
+- **Backend** : Python (Flask)
+- **Database** : MySQL
+- **Frontend** : HTML, Bootstrap 5
+- **PDF Generator** : ReportLab
+- **Session & Auth** : Flask Session
+- **Version Control** : Git & GitHub
+
+---
+
+## 🗂️ Struktur Folder
+hris_app/
+│
+├── app.py
+├── templates/
+│ ├── layout.html
+│ ├── login.html
+│ ├── dashboard.html
+│ ├── gaji.html
+│ ├── riwayat_absensi.html
+│ ├── admin_payroll.html
+│ └── absen_result.html
+│
+├── static/
+│ └── (css / images jika ada)
+│
+└── README.md
+
+yaml
+Copy code
+
+---
+
+⚙️ Cara Menjalankan Project
+
+1️⃣ Clone Repository
+```bash
+git clone https://github.com/username/hris-flask.git
+cd hris-flask
+
+2️⃣ Install Dependencies
+bash
+Copy code
+pip install flask mysql-connector-python reportlab
+
+3️⃣ Konfigurasi Database
+Buat database: absensi_gaji_karyawan
+Import struktur tabel MySQL
+Sesuaikan config database di app.py jika diperlukan
+
+4️⃣ Jalankan Aplikasi
+bash
+Copy code
+python app.py
+Akses aplikasi di:
+cpp
+Copy code
+http://127.0.0.1:5000
+
+🔐 Catatan Keamanan
+Project ini menggunakan plain password untuk keperluan demo & pembelajaran
+
+Untuk production disarankan:
+Password hashing (bcrypt)
+.env untuk konfigurasi sensitif
+
+🎯 Tujuan Project
+Portfolio pribadi
+Pembelajaran backend Flask
+Simulasi sistem HRIS nyata
+Referensi project CRUD + business logic
+
+📈 Pengembangan Selanjutnya (Opsional)
+Filter payroll per bulan/tahun
+Export payroll ke Excel
+Password hashing
+REST API
+Grafik statistik admin
+
+👨‍💻 Author
+Dikembangkan oleh [Nama Kamu]
+Sebagai project portfolio Backend / Web Developer
+
+⭐ Penutup
+Jika project ini bermanfaat, silakan beri ⭐ di repository ini.
+Feedback dan saran sangat diterima!

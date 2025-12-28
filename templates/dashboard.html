@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Dashboard Karyawan</h2>
+
+<!-- STATUS HARI INI -->
+<div class="mb-4">
+    {% if data.status_hari_ini == 'Tepat Waktu' %}
+        <span class="badge bg-success p-2">Tepat Waktu</span>
+    {% elif data.status_hari_ini == 'Terlambat' %}
+        <span class="badge bg-warning text-dark p-2">Terlambat</span>
+    {% else %}
+        <span class="badge bg-danger p-2">Belum Absen</span>
+    {% endif %}
+</div>
+
+<!-- INFO CARD -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h6>Absen Masuk</h6>
+                <h3>{{ data.total_masuk or 0 }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h6>Absen Pulang</h6>
+                <h3>{{ data.total_pulang or 0 }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- GRAFIK -->
+<div class="card p-4">
+    <h5 class="mb-3">Statistik Absensi</h5>
+    <canvas id="absensiChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    new Chart(document.getElementById('absensiChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Masuk', 'Pulang'],
+            datasets: [{
+                data: [
+                    {{ data.total_masuk or 0 }},
+                    {{ data.total_pulang or 0 }}
+                ],
+                backgroundColor: ['#22c55e', '#3b82f6'],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        }
+    });
+</script>
+{% endblock %}

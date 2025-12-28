@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}Slip Gaji{% endblock %}
+
+{% block content %}
+<h2>Slip Gaji</h2>
+
+<div class="card shadow w-50">
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr>
+                <th>Nama</th>
+                <td>{{ data.nama }}</td>
+            </tr>
+            <tr>
+                <th>Gaji Pokok</th>
+                <td>Rp {{ "{:,}".format(data.gaji_pokok) }}</td>
+            </tr>
+            <tr>
+                <th>Tunjangan</th>
+                <td>Rp {{ "{:,}".format(data.tunjangan) }}</td>
+            </tr>
+            <tr>
+                <th>Terlambat</th>
+                <td>{{ data.terlambat }} hari</td>
+            </tr>
+            <tr>
+                <th>Potongan</th>
+                <td class="text-danger">
+                    - Rp {{ "{:,}".format(data.potongan) }}
+                </td>
+            </tr>
+            <tr class="table-success">
+                <th>Total Gaji Diterima</th>
+                <td><b>Rp {{ "{:,}".format(data.total) }}</b></td>
+            </tr>
+        </table>
+
+        <a href="/gaji/pdf" class="btn btn-danger">
+            Download Slip Gaji (PDF)
+        </a>
+    </div>
+</div>
+{% endblock %}

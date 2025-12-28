@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}Riwayat Absensi{% endblock %}
+
+{% block content %}
+<h2>Riwayat Absensi</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Tanggal</th>
+        <th>Jenis</th>
+        <th>Jam</th>
+    </tr>
+    {% for a in data %}
+    <tr>
+        <td>{{ a.tanggal }}</td>
+        <td>{{ a.type }}</td>
+        <td>{{ a.jam }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

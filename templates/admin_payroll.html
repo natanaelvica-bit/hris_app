@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Payroll{% endblock %}
+
+{% block content %}
+<h2>Payroll Karyawan</h2>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Jabatan</th>
+            <th>Gaji Pokok</th>
+            <th>Tunjangan</th>
+            <th>Terlambat</th>
+            <th>Potongan</th>
+            <th>Total Gaji</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for k in data %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ k.nama }}</td>
+            <td>{{ k.jabatan }}</td>
+            <td>Rp {{ "{:,}".format(k.gaji_pokok) }}</td>
+            <td>Rp {{ "{:,}".format(k.tunjangan) }}</td>
+            <td>{{ k.terlambat }} hari</td>
+            <td class="text-danger">
+                - Rp {{ "{:,}".format(k.potongan) }}
+            </td>
+            <td><b>Rp {{ "{:,}".format(k.total) }}</b></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if data|length == 0 %}
+<div class="alert alert-warning">
+    Data payroll belum tersedia.
+</div>
+{% endif %}
+{% endblock %}
